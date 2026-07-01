@@ -6,6 +6,22 @@
     <title>Merci / شكرا</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4508761319401740');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=4508761319401740&ev=PageView&noscript=1"
+    /></noscript>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@400;600&display=swap');
         body { font-family: 'Montserrat', sans-serif; background-color: #f3f4f6; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;}
@@ -31,5 +47,25 @@
         </a>
     </div>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Récupère la valeur de la commande passée dans l'URL (ex: thankyou.html?valeur=199)
+            const urlParams = new URLSearchParams(window.location.search);
+            const valeurAchat = urlParams.get('valeur');
+
+            if (typeof fbq === 'function') {
+                if (valeurAchat && !isNaN(valeurAchat)) {
+                    // Si on a bien reçu une valeur chiffrée, on envoie le montant exact
+                    fbq('track', 'Purchase', {
+                        value: parseFloat(valeurAchat),
+                        currency: 'MAD'
+                    });
+                } else {
+                    // Sécurité : Si l'URL n'a pas de valeur, on déclenche quand même l'achat avec 0
+                    fbq('track', 'Purchase', { value: 0, currency: 'MAD' });
+                }
+            }
+        });
+    </script>
 </body>
 </html>

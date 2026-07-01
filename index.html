@@ -6,6 +6,22 @@
     <title>Gamedock | Collection Premium Porte-Encens</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4508761319401740');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=4508761319401740&ev=PageView&noscript=1"
+    /></noscript>
     <style>
         :root {
             --bg: #08090d;
@@ -245,12 +261,10 @@
 </head>
 <body>
 
-    <!-- Bouton WhatsApp Flottant -->
     <a href="https://wa.me/212664601352" class="wa-float" target="_blank" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- Modal pour Zoom Image -->
     <div id="imageModal" class="modal" onclick="closeModal()">
         <span class="close-modal">&times;</span>
         <img class="modal-content" id="imgExpanded">
@@ -296,26 +310,26 @@
 
             <form id="orderForm">
                 <input type="hidden" name="modele" id="modeleHidden">
-                <input type="hidden" name="formule" id="formuleHidden">
-                <input type="hidden" name="quantite" id="quantiteHidden" value="0">
-                <input type="hidden" name="total" id="totalHidden" value="0">
+                <input type="hidden" name="Formule" id="formuleHidden">
+                <input type="hidden" name="Quantite" id="quantiteHidden" value="0">
+                <input type="hidden" name="Total" id="totalHidden" value="0">
                 
                 <div style="display: grid; gap: 15px; margin-bottom: 20px;">
                     <div>
                         <label class="form-label">Nom Complet <span class="ar-text">الاسم الكامل</span></label>
-                        <input type="text" name="nom" required class="form-input" placeholder="Ex: Youssef Alaoui">
+                        <input type="text" name="Nom" required class="form-input" placeholder="Ex: Youssef Alaoui">
                     </div>
                     <div>
                         <label class="form-label">Téléphone <span class="ar-text">رقم الهاتف (للتواصل معك)</span></label>
-                        <input type="tel" name="telephone" required class="form-input" placeholder="06 XX XX XX XX" dir="ltr">
+                        <input type="tel" name="Telephone" required class="form-input" placeholder="06 XX XX XX XX" dir="ltr">
                     </div>
                     <div>
                         <label class="form-label">Ville <span class="ar-text">المدينة</span></label>
-                        <input type="text" name="ville" required class="form-input" placeholder="Votre ville">
+                        <input type="text" name="Ville" required class="form-input" placeholder="Votre ville">
                     </div>
                     <div>
                         <label class="form-label">Adresse Complète <span class="ar-text">العنوان الكامل</span></label>
-                        <textarea name="adresse" required class="form-input" placeholder="Numéro, rue, quartier..." style="resize: vertical; min-height: 80px;"></textarea>
+                        <textarea name="Adresse" required class="form-input" placeholder="Numéro, rue, quartier..." style="resize: vertical; min-height: 80px;"></textarea>
                     </div>
                 </div>
 
@@ -333,7 +347,6 @@
         <span id="toast-text">تمت الإضافة إلى السلة بنجاح!</span>
     </div>
 
-    <!-- Panier collant -->
     <div class="panier-bar" id="panier-bar">
         <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
             <div>
@@ -354,7 +367,7 @@
 
     <script>
         const PROMO_REDUCTION = 50;
-        const scriptURL = "https://script.google.com/macros/s/AKfycbwi3wJ-c6qs0Yv9xwz2aqbhO17iz44zseRhNGOvhKYEHj0ktZ9asiYgEQkb6E3vXGG_6g/exec?";
+        const scriptURL = "https://script.google.com/macros/s/AKfycbxkCRxLn9ztyUUU5Bsjl0U1YlAX2fxsmnyWpIzETyjNVdfpWvzFKh1BYFD2OM8WVvLl/exec";
         
         const produits = [
             { fichier: "199dh.png",    prix: 199, nom: "Duo Bushido — Guerriers Kata",       tag: "classics",  ar: "محاربي بوشيدو - الثنائي" },
@@ -400,7 +413,7 @@
                                 <span class="ar-text">للقطعة الثانية</span>
                             </span>
                         </div>
-                        <button class="btn-add" onclick="ajouterAuPanier('${p.nom.replace(/'/g, "\\'")}', ${p.prix}, this)">
+                        <button type="button" class="btn-add" onclick="ajouterAuPanier('${p.nom.replace(/'/g, "\\'")}', ${p.prix}, this)">
                             <i class="fas fa-cart-plus"></i> Ajouter <span class="ar-text">أضف للسلة</span>
                         </button>
                     </div>
@@ -408,7 +421,6 @@
             `).join("");
         }
 
-        /* --- FONCTIONS LIGHTBOX --- */
         function openModal(imgSrc) {
             document.getElementById('imageModal').style.display = "flex";
             document.getElementById('imgExpanded').src = imgSrc;
@@ -417,7 +429,6 @@
             document.getElementById('imageModal').style.display = "none";
         }
 
-        /* --- FONCTIONS PANIER --- */
         function calculerTotaux() {
             const qte = panier.length;
             let totalBase = panier.reduce((s, a) => s + a.prix, 0);
@@ -428,6 +439,15 @@
         function ajouterAuPanier(nom, prix, btn) {
             panier.push({ nom, prix });
             mettreAJourPanier();
+            
+            // EVENT PIXEL FACEBOOK : Ajout au panier
+            if(typeof fbq === 'function') {
+                fbq('track', 'AddToCart', {
+                    content_name: nom,
+                    value: prix,
+                    currency: 'MAD'
+                });
+            }
             
             if (navigator.vibrate) navigator.vibrate(50);
             
@@ -461,9 +481,8 @@
                 document.getElementById("nb-articles").textContent = qte;
                 document.getElementById("total-final").textContent = totalFinal;
 
-                // Sync inputs for Google Sheets
                 document.getElementById("quantiteHidden").value = qte;
-                document.getElementById("totalHidden").value = totalFinal + " DH";
+                document.getElementById("totalHidden").value = totalFinal;
                 const noms = panier.map(a => a.nom).join(" + ");
                 document.getElementById("modeleHidden").value = noms;
 
@@ -480,10 +499,13 @@
         }
 
         document.getElementById("btn-commander").addEventListener("click", () => {
+            // EVENT PIXEL FACEBOOK : Paiement initié
+            if(typeof fbq === 'function') {
+                fbq('track', 'InitiateCheckout');
+            }
             document.getElementById("commande").scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
-        /* --- SOUMISSION DU FORMULAIRE ET REDIRECTION --- */
         document.getElementById("orderForm").addEventListener("submit", function(e) {
             e.preventDefault();
             
@@ -496,18 +518,24 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> TRAITEMENT... <span class="ar-text">جاري المعالجة...</span>';
 
-            const formData = new URLSearchParams(new FormData(this)).toString();
+            const formData = new FormData(this);
+            formData.append("Date", new Date().toLocaleString("fr-FR"));
+            
+            // On récupère le total pour l'envoyer dans l'URL à la page de remerciement
+            const totalCommande = document.getElementById("totalHidden").value;
 
-            // Envoi des données vers Google Sheets, puis redirection
-            fetch(scriptURL + formData, { method: "GET", mode: "no-cors" })
-                .then(() => {
-                    panier = [];
-                    window.location.href = "thankyou.html";
-                })
-                .catch(() => {
-                    // Redirection même en cas d'erreur de fetch
-                    window.location.href = "thankyou.html";
-                });
+            fetch(scriptURL, { 
+                method: "POST", 
+                body: formData 
+            })
+            .then(response => {
+                panier = [];
+                window.location.href = `thankyou.html?valeur=${totalCommande}`;
+            })
+            .catch(error => {
+                console.error("Erreur:", error);
+                window.location.href = `thankyou.html?valeur=${totalCommande}`;
+            });
         });
 
         renderProduits();
