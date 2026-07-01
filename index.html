@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gamedock | Collection Premium Porte-Encens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #08090d;
+            --bg-card: rgba(18, 20, 28, 0.6);
+            --bg-card-hover: rgba(24, 27, 38, 0.9);
+            --text: #f4f4f6;
+            --muted: #8b92a5;
+            --gold: #e8a838;
+            --gold-light: #f5c842;
+            --gold-dark: #c47f12;
+            --red: #ff3b5c;
+            --green: #25D366;
+            --font-ar: 'Cairo', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            padding-bottom: 160px;
+        }
+
+        .ar-text {
+            font-family: var(--font-ar);
+            direction: rtl;
+        }
+
+        /* Bandeau promo */
+        .promo-strip {
+            background: linear-gradient(90deg, #ff1744, #ff8a00, #ff1744);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+            text-align: center;
+            padding: 12px 10px;
+            position: relative;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 4px 15px rgba(255, 23, 68, 0.3);
+        }
+        .promo-strip .fr { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .promo-strip .ar-text { font-size: 1.1rem; font-weight: 800; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(232,168,56,0.15) 0%, transparent 60%);
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(232,168,56,0.12); border: 1px solid rgba(232,168,56,0.4);
+            padding: 6px 16px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+            color: var(--gold-light); margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 8vw, 3.8rem);
+            font-weight: 700; background: linear-gradient(135deg, #fff 30%, var(--gold-light) 70%, var(--gold) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.1; margin-bottom: 8px; letter-spacing: 2px;
+        }
+        .hero-sub { font-family: var(--font-ar); font-size: clamp(1.3rem, 5vw, 1.8rem); color: var(--gold-light); font-weight: 700; margin-bottom: 12px; }
+        .hero p { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto; line-height: 1.5; }
+
+        .promo-highlight-box {
+            background: rgba(255, 23, 68, 0.1); border: 2px dashed rgba(255, 23, 68, 0.4);
+            border-radius: 12px; padding: 15px; max-width: 500px; margin: 25px auto 0;
+        }
+        .promo-highlight-box .fr { font-weight: 700; color: #fff; margin-bottom: 5px; display: block;}
+        .promo-highlight-box .ar-text { font-size: 1.1rem; color: var(--gold-light); font-weight: 700;}
+
+        /* Trust badges */
+        .trust-row {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 24px 20px;
+            background: rgba(18, 20, 28, 0.5); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        @media (min-width: 768px) { .trust-row { grid-template-columns: repeat(4, 1fr); } }
+        .trust-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+        .trust-item .ar-text { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+        .trust-item .icon {
+            width: 45px; height: 45px; border-radius: 12px; font-size: 1.4rem;
+            background: linear-gradient(135deg, rgba(232,168,56,0.15), rgba(232,168,56,0.05));
+            border: 1px solid rgba(232,168,56,0.2); display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Grille produits */
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 15px; }
+        .section-header { text-align: center; margin-bottom: 35px; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; margin-bottom: 5px; }
+        .section-title .ar-text { font-size: 1.8rem; display: block; color: var(--gold-light); }
+        .grille { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 650px) { .grille { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+        @media (min-width: 950px) { .grille { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
+
+        /* Carte produit optimisée */
+        .carte {
+            background: var(--bg-card); backdrop-filter: blur(12px); border-radius: 20px;
+            overflow: hidden; border: 1px solid rgba(255,255,255,0.08); position: relative; transition: all 0.3s ease;
+        }
+        .carte:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 20px rgba(232,168,56,0.2);
+            border-color: rgba(232,168,56,0.4);
+        }
+
+        .carte-tag {
+            position: absolute; top: 12px; left: 12px; z-index: 2; padding: 5px 12px; border-radius: 6px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .tag-classics { background: rgba(139,146,165,0.85); color: #fff; }
+        .tag-stone { background: rgba(160, 160, 160, 0.9); color: #111; }
+        .tag-collector { background: linear-gradient(135deg, var(--gold-light), var(--gold-dark)); color: #000; }
+
+        .badge-promo-img {
+            position: absolute; top: 12px; right: 12px; z-index: 2;
+            background: #ff1744; color: white; padding: 6px 12px; border-radius: 8px;
+            font-family: var(--font-ar); font-weight: 700; font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255,23,68,0.5); animation: pulse-promo 2s infinite;
+        }
+        @keyframes pulse-promo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* Images cliquables et optimisées */
+        .img-wrap { 
+            position: relative; overflow: hidden; background: #000; 
+            aspect-ratio: 1/1; 
+            cursor: zoom-in;
+        }
+        .img-wrap::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(18,20,28,0.7) 0%, transparent 30%);
+            pointer-events: none;
+        }
+        .carte img { 
+            width: 100%; height: 100%; object-fit: cover; object-position: center;
+            transition: transform 0.3s ease;
+        }
+        .img-wrap:hover img { transform: scale(1.05); }
+
+        .carte-body { padding: 20px; position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.05); }
+        
+        .carte-title-wrap { margin-bottom: 15px; }
+        .carte-title-wrap h3 { font-size: 1.1rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .carte-title-wrap .ar-text { font-size: 1.2rem; color: var(--gold); margin-top: 4px; }
+
+        .prix-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+        .prix-main { font-size: 1.7rem; font-weight: 800; color: #fff; }
+        .prix-promo-text {
+            font-size: 0.9rem; color: var(--green); font-weight: 700;
+            background: rgba(37, 211, 102, 0.1); padding: 4px 8px; border-radius: 6px;
+            display: inline-block; width: fit-content;
+        }
+        .prix-promo-text .ar-text { font-size: 0.95rem; margin-left: 5px; }
+
+        .btn-add {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000;
+            box-shadow: 0 4px 20px rgba(232,168,56,0.3);
+            display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;
+        }
+        .btn-add:active { transform: scale(0.97); }
+        .btn-add .ar-text { font-size: 1.15rem; font-weight: 800; }
+
+        /* Checkout */
+        .checkout-section { padding: 20px 15px 100px; }
+        .checkout-card {
+            max-width: 680px; margin: 0 auto; background: rgba(18,20,28,0.7); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1); border-top: 4px solid var(--gold);
+            border-radius: 24px; padding: 32px 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .form-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+        .form-label .ar-text { font-weight: 700; color: var(--gold-light); font-size: 1rem; }
+        .form-input {
+            width: 100%; padding: 16px; background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--text); font-family: inherit; font-size: 1rem;
+        }
+        .form-input:focus { border-color: var(--gold); outline: none; }
+        
+        .btn-submit {
+            width: 100%; padding: 18px; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+            background: linear-gradient(135deg, var(--green), #1da851); color: white;
+            box-shadow: 0 6px 30px rgba(37,211,102,0.35); display: flex; align-items: center; justify-content: center; gap: 12px;
+            animation: pulse-buy 2s infinite; font-family: inherit;
+        }
+        .btn-submit .ar-text { font-size: 1.4rem; }
+        @keyframes pulse-buy { 0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.35); } 50% { box-shadow: 0 6px 45px rgba(37,211,102,0.6); } }
+
+        /* Panier sticky */
+        .panier-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(18, 20, 28, 0.98); border-top: 2px solid var(--gold);
+            padding: 16px; z-index: 1000; transform: translateY(110%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .panier-bar.visible { transform: translateY(0); }
+        .btn-wa {
+            display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 1200px; margin: 12px auto 0;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; padding: 16px; border-radius: 14px;
+            font-size: 1.1rem; font-weight: 800; border: none; cursor: pointer; width: 100%;
+        }
+
+        /* Bouton WhatsApp Flottant */
+        .wa-float {
+            position: fixed; bottom: 100px; right: 20px; width: 60px; height: 60px;
+            background-color: #25D366; color: #FFF; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 35px;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.5); z-index: 999; text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .wa-float:hover { transform: scale(1.15); }
+        @media (min-width: 768px) { .wa-float { bottom: 30px; } }
+
+        /* Lightbox Modal (Zoom Image) */
+        .modal {
+            display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9); backdrop-filter: blur(5px);
+            align-items: center; justify-content: center;
+        }
+        .modal-content { max-width: 90%; max-height: 85vh; border-radius: 12px; animation: zoomIn 0.3s ease; box-shadow: 0 0 30px rgba(0,0,0,0.8); }
+        @keyframes zoomIn { from {transform:scale(0.8); opacity:0;} to {transform:scale(1); opacity:1;} }
+        .close-modal { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 45px; font-weight: bold; cursor: pointer; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+        .toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: rgba(37,211,102,0.95);
+            color: #000; border-radius: 12px; padding: 14px 24px; z-index: 2000; font-weight: 700; font-family: var(--font-ar);
+            opacity: 0; transition: all 0.4s ease; display: flex; align-items: center; gap: 8px;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Bouton WhatsApp Flottant -->
+    <a href="https://wa.me/212664601352" class="wa-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal pour Zoom Image -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="imgExpanded">
+    </div>
+
+    <div class="promo-strip">
+        <span class="fr">🔥 -50 DH sur CHAQUE article supplémentaire !</span>
+        <span class="ar-text">أكثر طلباً، أكثر توفيراً : خصم 50 درهم على كل قطعة إضافية 🔥</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-badge">✦ Collection Exclusive 2026 ✦</div>
+        <h1>GAMEDOCK</h1>
+        <div class="hero-sub ar-text">حامل البخور الفاخر ذو التصميم الحصري</div>
+        <p>Porte-encens artisanaux uniques • Des pièces de collection premium aux finitions exceptionnelles pour sublimer votre espace.</p>
+        
+        <div class="promo-highlight-box">
+            <span class="fr">OFFRE SPÉCIALE</span>
+            <span class="ar-text">اشتري قطعة واحصل على خصم 50 درهم فوراً على أي قطعة ثانية تطلبها! 🎁</span>
+        </div>
+    </section>
+
+    <div class="trust-row">
+        <div class="trust-item"><div class="icon">🎨</div> <span>Qualité Premium<br><span class="ar-text">جودة ممتازة</span></span></div>
+        <div class="trust-item"><div class="icon">💵</div> <span>Paiement à la livraison<br><span class="ar-text">الدفع عند الاستلام</span></span></div>
+        <div class="trust-item"><div class="icon">🚚</div> <span>Livraison partout<br><span class="ar-text">توصيل لجميع المدن</span></span></div>
+        <div class="trust-item"><div class="icon">⭐</div> <span>Clients satisfaits<br><span class="ar-text">مضمون 100%</span></span></div>
+    </div>
+
+    <main class="container">
+        <div class="section-header">
+            <h2 class="section-title">Notre Collection <span class="ar-text">تشكيلتنا الفاخرة</span></h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">Cliquez sur la photo pour agrandir.</p>
+        </div>
+        
+        <div class="grille" id="grille-produits"></div>
+    </main>
+
+    <section class="checkout-section" id="commande">
+        <div class="checkout-card">
+            <h2 style="text-align:center; font-family: 'Cormorant Garamond'; font-size: 2rem;">Expédition & Paiement</h2>
+            <p style="text-align:center; color: var(--gold-light); margin-bottom: 25px;" class="ar-text">أدخل معلوماتك للتوصل بطلبك والدفع عند الاستلام</p>
+
+            <form id="orderForm">
+                <input type="hidden" name="modele" id="modeleHidden">
+                <input type="hidden" name="formule" id="formuleHidden">
+                <input type="hidden" name="quantite" id="quantiteHidden" value="0">
+                <input type="hidden" name="total" id="totalHidden" value="0">
+                
+                <div style="display: grid; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <label class="form-label">Nom Complet <span class="ar-text">الاسم الكامل</span></label>
+                        <input type="text" name="nom" required class="form-input" placeholder="Ex: Youssef Alaoui">
+                    </div>
+                    <div>
+                        <label class="form-label">Téléphone <span class="ar-text">رقم الهاتف (للتواصل معك)</span></label>
+                        <input type="tel" name="telephone" required class="form-input" placeholder="06 XX XX XX XX" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="form-label">Ville <span class="ar-text">المدينة</span></label>
+                        <input type="text" name="ville" required class="form-input" placeholder="Votre ville">
+                    </div>
+                    <div>
+                        <label class="form-label">Adresse Complète <span class="ar-text">العنوان الكامل</span></label>
+                        <textarea name="adresse" required class="form-input" placeholder="Numéro, rue, quartier..." style="resize: vertical; min-height: 80px;"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="fas fa-check-circle"></i>
+                    VALIDER MA COMMANDE
+                    <span class="ar-text">تأكيد الطلب الآن</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span id="toast-text">تمت الإضافة إلى السلة بنجاح!</span>
+    </div>
+
+    <!-- Panier collant -->
+    <div class="panier-bar" id="panier-bar">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <div style="font-size: 0.9rem; color: var(--muted);"><span id="nb-articles">0</span> article(s)</div>
+                <div id="zone-economie" style="color: var(--green); font-weight: 800; font-size: 0.95rem; display:none; font-family: var(--font-ar);"></div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--muted); font-family: var(--font-ar); font-weight: 700;">المجموع الإجمالي</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--gold-light); line-height: 1;">
+                    <span id="total-final">0</span> DH
+                </div>
+            </div>
+        </div>
+        <button type="button" id="btn-commander" class="btn-wa">
+            🛒 Finaliser la commande <span class="ar-text">إتمام الطلب</span>
+        </button>
+    </div>
+
+    <script>
+        const PROMO_REDUCTION = 50;
+        const scriptURL = "https://script.google.com/macros/s/AKfycbwi3wJ-c6qs0Yv9xwz2aqbhO17iz44zseRhNGOvhKYEHj0ktZ9asiYgEQkb6E3vXGG_6g/exec?";
+        
+        const produits = [
+            { fichier: "199dh.png",    prix: 199, nom: "Duo Bushido — Guerriers Kata",       tag: "classics",  ar: "محاربي بوشيدو - الثنائي" },
+            { fichier: "199dh1.jpeg",  prix: 199, nom: "Shinobi Shadow — Samouraï Furtif",   tag: "classics",  ar: "نينجا الظل السري" },
+            { fichier: "199dh2.jpeg",  prix: 199, nom: "Barque Zen — Voyage Paisible",       tag: "classics",  ar: "قارب الاسترخاء والتأمل" },
+            { fichier: "199dh3.jpeg",  prix: 199, nom: "Spartiate 300 — Lance de Cendres",   tag: "classics",  ar: "المحارب الإسبرطي العظيم" },
+            { fichier: "229dh.jpeg",   prix: 229, nom: "Samouraï Blanc — Katana Zen",        tag: "stone",     ar: "الساموراي الأبيض بالكاتانا" },
+            { fichier: "229dh2.jpeg",  prix: 229, nom: "Archer Ombre — Flèche Mystique",     tag: "stone",     ar: "رامي السهام الأسطوري" },
+            { fichier: "249dh.png",    prix: 249, nom: "Duo Pêcheurs — Lac d'Argent",        tag: "stone",     ar: "الصيادين الفضيين" },
+            { fichier: "249dh2.png",   prix: 249, nom: "Samouraï Agenouillé — Jardin Zen",   tag: "stone",     ar: "ساموراي في حديقة زن" },
+            { fichier: "249dh3.png",   prix: 249, nom: "Bouddha Zen — Mandala Ripple",       tag: "stone",     ar: "بوذا للتأمل والاسترخاء" },
+            { fichier: "249dh4.png",   prix: 249, nom: "Ninja Noir — Pose d'Attaque",        tag: "stone",     ar: "النينجا الأسود المهاجم" },
+            { fichier: "249dh5.png",   prix: 249, nom: "Montagne Minimaliste — Ripple",      tag: "stone",     ar: "قاعدة الجبل بتصميم عصري" },
+            { fichier: "299dh.png",    prix: 299, nom: "Moine Montagne — Pêcheur Spirituel", tag: "collector", ar: "راهب الجبل الروحاني" },
+            { fichier: "299dh1.png",   prix: 299, nom: "Temple Grec — Ruines Antiques",      tag: "collector", ar: "أطلال المعبد اليوناني" },
+            { fichier: "299dh2.png",   prix: 299, nom: "Shaolin Master — Pagode Zen",        tag: "collector", ar: "معلم شاولين في المعبد" },
+            { fichier: "299dh3.png",   prix: 299, nom: "Corbeau Gothic — Nevermore",         tag: "collector", ar: "الغراب القوطي الأسود" },
+            { fichier: "299dh4.png",   prix: 299, nom: "Arche Zen — Monolithe Moderne",      tag: "collector", ar: "قوس زن الحديث" }
+        ];
+
+        let panier = [];
+        const tagLabels = { classics: "Classics", stone: "Stone", collector: "Collector" };
+        const tagClasses = { classics: "tag-classics", stone: "tag-stone", collector: "tag-collector" };
+
+        function renderProduits() {
+            const grille = document.getElementById("grille-produits");
+            grille.innerHTML = produits.map(p => `
+                <article class="carte">
+                    <span class="carte-tag ${tagClasses[p.tag]}">${tagLabels[p.tag]}</span>
+                    <div class="badge-promo-img ar-text">🎁 القطعة 2 بـ ${p.prix - PROMO_REDUCTION} درهم</div>
+                    <div class="img-wrap" onclick="openModal('${p.fichier}')" title="Cliquez pour agrandir">
+                        <img src="${p.fichier}" alt="${p.nom}" loading="lazy">
+                    </div>
+                    <div class="carte-body">
+                        <div class="carte-title-wrap">
+                            <h3>${p.nom}</h3>
+                            <div class="ar-text">${p.ar}</div>
+                        </div>
+                        <div class="prix-row">
+                            <span class="prix-main">${p.prix} DH</span>
+                            <span class="prix-promo-text">
+                                ${p.prix - PROMO_REDUCTION} DH
+                                <span class="ar-text">للقطعة الثانية</span>
+                            </span>
+                        </div>
+                        <button class="btn-add" onclick="ajouterAuPanier('${p.nom.replace(/'/g, "\\'")}', ${p.prix}, this)">
+                            <i class="fas fa-cart-plus"></i> Ajouter <span class="ar-text">أضف للسلة</span>
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        /* --- FONCTIONS LIGHTBOX --- */
+        function openModal(imgSrc) {
+            document.getElementById('imageModal').style.display = "flex";
+            document.getElementById('imgExpanded').src = imgSrc;
+        }
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+
+        /* --- FONCTIONS PANIER --- */
+        function calculerTotaux() {
+            const qte = panier.length;
+            let totalBase = panier.reduce((s, a) => s + a.prix, 0);
+            let reduction = qte > 1 ? (qte - 1) * PROMO_REDUCTION : 0;
+            return { qte, reduction, totalFinal: totalBase - reduction };
+        }
+
+        function ajouterAuPanier(nom, prix, btn) {
+            panier.push({ nom, prix });
+            mettreAJourPanier();
+            
+            if (navigator.vibrate) navigator.vibrate(50);
+            
+            const btnOriginalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Ajouté ! <span class="ar-text">تمت الإضافة</span>';
+            btn.style.background = "var(--green)";
+            btn.style.color = "white";
+            
+            setTimeout(() => {
+                btn.innerHTML = btnOriginalHtml;
+                btn.style.background = "";
+                btn.style.color = "";
+            }, 1500);
+
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.classList.add("show");
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        function mettreAJourPanier() {
+            const { qte, reduction, totalFinal } = calculerTotaux();
+            const barre = document.getElementById("panier-bar");
+
+            if (qte > 0) {
+                barre.classList.add("visible");
+                document.getElementById("nb-articles").textContent = qte;
+                document.getElementById("total-final").textContent = totalFinal;
+
+                // Sync inputs for Google Sheets
+                document.getElementById("quantiteHidden").value = qte;
+                document.getElementById("totalHidden").value = totalFinal + " DH";
+                const noms = panier.map(a => a.nom).join(" + ");
+                document.getElementById("modeleHidden").value = noms;
+
+                const zoneEco = document.getElementById("zone-economie");
+                if (reduction > 0) {
+                    zoneEco.style.display = "block";
+                    zoneEco.innerHTML = `🎁 لقد وفرت ${reduction} درهم!`;
+                } else {
+                    zoneEco.style.display = "none";
+                }
+            } else {
+                barre.classList.remove("visible");
+            }
+        }
+
+        document.getElementById("btn-commander").addEventListener("click", () => {
+            document.getElementById("commande").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        /* --- SOUMISSION DU FORMULAIRE ET REDIRECTION --- */
+        document.getElementById("orderForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            if (panier.length === 0) {
+                alert("Veuillez d'abord ajouter un article au panier. / المرجو إضافة منتج للسلة أولا");
+                return;
+            }
+
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> TRAITEMENT... <span class="ar-text">جاري المعالجة...</span>';
+
+            const formData = new URLSearchParams(new FormData(this)).toString();
+
+            // Envoi des données vers Google Sheets, puis redirection
+            fetch(scriptURL + formData, { method: "GET", mode: "no-cors" })
+                .then(() => {
+                    panier = [];
+                    window.location.href = "thankyou.html";
+                })
+                .catch(() => {
+                    // Redirection même en cas d'erreur de fetch
+                    window.location.href = "thankyou.html";
+                });
+        });
+
+        renderProduits();
+    </script>
+</body>
+</html>
